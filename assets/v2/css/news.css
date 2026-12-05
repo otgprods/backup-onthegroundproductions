@@ -1,0 +1,43 @@
+/* Groundwork newsletter sign-up (newsletter page, home page, AI search check) */
+.nl-hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:end}
+.nl-hero h1{letter-spacing:-.05em}
+@media (max-width:900px){.nl-hero{grid-template-columns:1fr;align-items:start}}
+.nl-form{margin-top:clamp(28px,4vw,44px);max-width:760px}
+.nl-fields{display:grid;grid-template-columns:1fr 1.4fr;border:1px solid var(--fg)}
+.nl-f{display:flex;flex-direction:column;gap:2px;padding:12px 18px 6px;min-width:0;border-bottom:1px solid var(--fg);cursor:text;transition:background-color .3s ease}
+.nl-f:first-child{border-right:1px solid var(--fg)}
+.nl-f.nl-wide{grid-column:1/-1;border-bottom:0}
+.nl-f span{font-size:11px;letter-spacing:.08em;opacity:.7}
+.nl-f em{font-style:normal;text-transform:none;letter-spacing:0;opacity:.8}
+.nl-f input{font:inherit;font-size:clamp(18px,1.5vw,21px);color:inherit;background:transparent;border:0;border-radius:0;padding:4px 0 8px;min-height:40px;width:100%;-webkit-appearance:none;appearance:none}
+.nl-f input::placeholder{color:currentColor;opacity:.35}
+.nl-f input:focus{outline:none}
+.nl-f:focus-within{background:color-mix(in srgb,var(--fg) 5%,transparent)}
+.nl-f.bad span{color:#b42318;opacity:1}
+.nl-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.nl-go{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:18px}
+.nl-go .btn[disabled]{opacity:.6;cursor:progress}
+.nl-small{margin:0;font-size:14px;max-width:44ch;line-height:1.45}
+.nl-small a{text-decoration:underline;text-underline-offset:3px}
+.nl-msg{margin:16px 0 0;font-size:17px;min-height:0}
+.nl-msg:empty{display:none}
+.nl-form.done .nl-fields,.nl-form.done .nl-go{display:none}
+.nl-form.done .nl-msg{font-size:clamp(20px,2vw,26px);letter-spacing:-.01em;border-top:1px solid var(--fg);padding-top:18px;margin-top:0}
+@media (max-width:560px){.nl-fields{grid-template-columns:1fr}.nl-f:first-child{border-right:0}.nl-go .btn{width:100%;justify-content:center}}
+
+/* The contents slip beside the hero: reads like the inside cover of an issue */
+.nl-issue{border-top:2px solid var(--fg);padding-top:14px;max-width:440px}
+.nl-issue-top{display:flex;justify-content:space-between;margin:0 0 6px;font-size:12px}
+.nl-toc{list-style:none;margin:0;padding:0}
+.nl-toc li{display:grid;grid-template-columns:44px 1fr;gap:2px 0;padding:16px 0;border-bottom:1px solid var(--line)}
+.nl-toc li span{grid-row:span 2;font-size:12px;padding-top:4px;opacity:.6}
+.nl-toc b{font-weight:500;font-size:19px;letter-spacing:-.01em}
+.nl-toc i{font-style:normal;font-size:15px;line-height:1.45;opacity:.72}
+.nl-issue-foot{margin:14px 0 0;font-size:12px}
+
+/* Compact band version (home page, AI search check) */
+@media (min-width:861px){.nl-band .two{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.nl-band .nl-form{margin-top:0}
+.nl-band h2{font-size:clamp(34px,3.8vw,60px);line-height:1;letter-spacing:-.035em;max-width:14ch}
+.nl-sub{margin:22px 0 0;max-width:40ch;font-size:18px;opacity:.8}
+.nl-sub a{text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
