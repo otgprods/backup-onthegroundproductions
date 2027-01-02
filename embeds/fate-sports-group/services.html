@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services carousel | Fate Sports Group, live on the OTG case study</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+@font-face{font-family:"Archivo";src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--cream:#fbf5f0;--umber:#523e37;--muted:#6a584d;--sand:#e6d8c9;--ease:cubic-bezier(.16,1,.3,1);--pad:clamp(16px,3vw,48px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--cream);overflow:hidden}
+body{color:var(--umber);font-family:Archivo,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+main{padding:clamp(22px,3vw,44px) 0 clamp(26px,3vw,48px)}
+.svhead{display:flex;justify-content:flex-end;padding:0 var(--pad) clamp(18px,2.2vw,34px)}
+.arrows{display:flex;gap:10px}
+.arrows button{width:54px;height:54px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;background:none;color:inherit;cursor:pointer;transition:background-color .3s ease,color .3s ease,transform .3s var(--ease)}
+.arrows button:hover{background:var(--umber);color:var(--cream)}
+.arrows button:active{transform:scale(.94)}
+.arrows svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+.cmq{overflow:hidden;cursor:grab;-webkit-user-select:none;user-select:none;touch-action:pan-y}
+.cmq.dragging{cursor:grabbing}
+.track{display:flex;width:max-content;will-change:transform;backface-visibility:hidden}
+.set{display:flex;flex:none}
+.card{flex:none;width:clamp(230px,26vw,420px);margin-right:clamp(14px,2.2vw,34px);color:var(--umber)}
+.ph{display:block;position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--sand);transform:translateZ(0)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transition:transform 1.1s var(--ease);-webkit-user-drag:none}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(251,245,240,.28) 50%,transparent 70%);transform:translateX(-120%);pointer-events:none}
+.card:hover img{transform:scale(1.045)}
+.card:hover .ph::after{transform:translateX(120%);transition:transform .8s ease}
+.card b{display:block;margin-top:16px;font-stretch:125%;font-weight:700;font-size:.98rem;letter-spacing:.02em;text-transform:uppercase;line-height:1.15}
+.card small{display:block;margin-top:5px;font-size:.86rem;line-height:1.35;color:var(--muted)}
+@media (max-width:620px){.card{width:64vw}.card b{font-size:.84rem}.card small{font-size:.8rem}.arrows button{width:46px;height:46px}}
+</style>
+</head>
+<body>
+<main>
+<section class="svcar" aria-label="Fate Sports Group services">
+<div class="svhead"><div class="arrows"><button id="svPrev" type="button" aria-label="Previous services"><svg viewBox="0 0 18 18"><path d="M11 3 5 9l6 6"/></svg></button><button id="svNext" type="button" aria-label="Next services"><svg viewBox="0 0 18 18"><path d="m7 3 6 6-6 6"/></svg></button></div></div>
+<div class="cmq" id="box"><div class="track" id="track"><div class="set" role="list" aria-label="Our services"></div></div></div>
+</section>
+</main>
+<script>
+(function(){
+// The six services and photos as on fatesportsgroup.com/services
+var S=[["career","Career strategy and pathway development",[480,760,1280],"50% 50%"],
+["contract","Contract negotiation and protection",[480,760,1100],"77% 50%"],
+["team","Team and manufacturer positioning",[480,760,1100],"50% 50%"],
+["introductions","Strategic introductions to key figures",[480,786],"50% 50%"],
+["commercial","Commercial and sponsorship advisory",[480,760,900],"50% 50%"],
+["profile","Profile and brand management",[480,760,1120],"50% 50%"]];
+var box=document.getElementById("box"),tr=document.getElementById("track"),set=tr.firstElementChild;
+function src(n,w,i,last){return "img/"+n+(i===last?"":"-"+w+"w")+".webp"}
+S.forEach(function(s,i){var c=document.createElement("div");c.className="card";c.setAttribute("role","listitem");
+ var ph=document.createElement("span");ph.className="ph";var im=document.createElement("img");var ws=s[2],L=ws.length-1;
+ // career has no plain full file; its largest is the 1280w one
+ im.srcset=ws.map(function(w,j){return (s[0]==="career"?"img/career-"+w+"w.webp":src(s[0],w,j,L))+" "+w+"w"}).join(", ");
+ im.src=s[0]==="career"?"img/career-760w.webp":src(s[0],ws[Math.min(1,L)],Math.min(1,L),L);
+ im.alt="";im.draggable=false;im.decoding="async";im.style.objectPosition=s[3];ph.appendChild(im);
+ var b=document.createElement("b");b.textContent=s[1];var sm=document.createElement("small");sm.textContent=String(i+1).padStart(2,"0")+" / 06";
+ c.append(ph,b,sm);set.appendChild(c)});
+// cards are 4:5 and landscape photos fill the height, so ask for a picture about 1.6x as wide as the card is tall
+function sizes(){[].forEach.call(tr.querySelectorAll("img"),function(im){var h=im.parentNode.getBoundingClientRect().height;im.sizes=Math.ceil(h*1.6)+"px"})}
+sizes();
+// two more copies so the loop never shows a gap
+for(var k=0;k<2;k++){var cl=set.cloneNode(true);cl.setAttribute("aria-hidden","true");cl.removeAttribute("role");tr.appendChild(cl)}
+var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var m={s:0,w:0,sp:RM?0:66,v:0,n:0,drag:false,hov:false,vis:true};
+var last=0;
+function measure(){m.w=set.offsetWidth}
+function frame(t){var dt=last?Math.min(t-last,50)/1000:0;last=t;
+ if(m.vis&&m.w){var f=dt*60;
+  if(!m.drag){if(!m.hov)m.s+=m.sp*dt;
+   if(m.v){m.s+=m.v*f;m.v*=Math.pow(.93,f);if(Math.abs(m.v)<.15)m.v=0}
+   if(m.n){var d=m.n*(1-Math.pow(1-.12,f));m.s+=d;m.n-=d;if(Math.abs(m.n)<.3)m.n=0}}
+  var p=-(((m.s%m.w)+m.w)%m.w);tr.style.transform="translate3d("+p.toFixed(2)+"px,0,0)"}
+ requestAnimationFrame(frame)}
+addEventListener("resize",function(){measure();sizes()});
+addEventListener("load",measure);measure();
+new IntersectionObserver(function(es){m.vis=es[0].isIntersecting}).observe(box);
+document.addEventListener("visibilitychange",function(){last=0});
+// hovering a photo holds the carousel still, as on the site
+box.addEventListener("pointerover",function(e){if(e.pointerType==="mouse")m.hov=!!e.target.closest(".ph")});
+box.addEventListener("pointerleave",function(){m.hov=false});
+// drag with a mouse, swipe on touch, flick to throw it
+var down=false,sx=0,s0=0,lx=0,lt=0,moved=0;
+box.addEventListener("pointerdown",function(e){if(e.button)return;down=true;moved=0;sx=lx=e.clientX;lt=performance.now();s0=m.s;m.v=0;m.n=0;m.drag=true});
+addEventListener("pointermove",function(e){if(!down)return;var dx=e.clientX-sx;moved=Math.max(moved,Math.abs(dx));
+ if(e.pointerType==="touch"&&moved<8)return;
+ var now=performance.now(),dt=Math.max(8,now-lt);m.v=Math.max(-40,Math.min(40,(lx-e.clientX)*16.7/dt));lx=e.clientX;lt=now;m.s=s0-dx;if(moved>6)box.classList.add("dragging")});
+function up(){if(!down)return;down=false;m.drag=false;if(performance.now()-lt>90)m.v=0;box.classList.remove("dragging")}
+addEventListener("pointerup",up);addEventListener("pointercancel",up);
+box.addEventListener("dragstart",function(e){e.preventDefault()});
+box.addEventListener("wheel",function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();m.v=0;m.s+=e.deltaX}},{passive:false});
+function step(){var c=set.firstElementChild;return c.getBoundingClientRect().width+parseFloat(getComputedStyle(c).marginRight)}
+document.getElementById("svNext").onclick=function(){m.v=0;m.n+=step()};
+document.getElementById("svPrev").onclick=function(){m.v=0;m.n-=step()};
+requestAnimationFrame(frame);
+// tells the OTG case study how tall the piece is, so its frame fits with no inner scrolling
+var h=0,post=function(){var n=document.querySelector("main").offsetHeight;if(n&&n!==h){h=n;parent.postMessage({otgEmbed:location.pathname,h:n},"*")}};
+addEventListener("load",post);new ResizeObserver(post).observe(document.querySelector("main"));post();
+})();
+</script>
+</body>
+</html>
